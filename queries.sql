@@ -25,3 +25,25 @@ SELECT * FROM courses WHERE note IS NULL;
 
 -- statistics
 
+SELECT COUNT(*) AS Nombre_cours FROM courses WHERE etat = "publie";
+
+SELECT ROUND(AVG(prix), 2) AS rounded_average_prix FROM courses WHERE prix > 0;
+
+SELECT max(prix) AS max_prix FROM courses;
+
+SELECT min(prix) AS min_prix FROM courses;
+
+SELECT sum(inscrits) AS Total_inscrits , SUM(prix * inscrits) AS Total_chiffre_affaire FROM courses;
+
+
+
+SELECT max(prix) AS max_prix, min(prix) AS min_prix, sum(inscrits) AS Total_inscrits, SUM(prix * inscrits) AS Total_chiffre_affaire FROM courses;
+
+
+-- statistics 2
+
+SELECT niveau, COUNT(*) AS nombre FROM courses GROUP BY niveau;
+
+SELECT formateur, sum(inscrits) AS Total_inscrits FROM courses GROUP BY formateur;
+
+SELECT formateur, COUNT(*) AS nombre FROM courses WHERE etat = "publie" GROUP BY formateur HAVING COUNT(*) >= 3 ;
